@@ -15,3 +15,6 @@ Add structured event metadata and tested card-specific rules; persistent event h
 
 ## v0.2-alpha
 Adds event actor selection, supported own-land trigger duplication, Zimone per-instance resolution tracking, recent event history and in-memory single-action undo. Advance the turn counter on every player's turn. Other triggers remain manual checks. Existing deck storage key unchanged. Counter and loyalty tracking deferred.
+
+## v0.2-beta
+Adds coin station with pre-call, manual Thumb count, explicit kept face, per-turn/game win counts and saved history; random bits from Web Crypto. Payoff reminders for Okaun, Zndrsplt and Chance Encounter are manual. Custom counters and manual land-play count added. Use ordinary Land entered for ramp/fetch effects; use land-play button only for your own land play. No automatic token/zone or mana tracking yet. Existing deck storage retained.

@@ -9,3 +9,5 @@ E.resolve(p[0],g,'skipped');assert.match(E.resolutionHint(p[1],g),/manifest drea
 E.resolve(p[1],g,'resolved');assert.match(E.resolutionHint({...p[0],done:false},g),/face up/);
 assert.equal(E.resolve(p[1],g,'resolved'),false);
 console.log('Structured checks passed');
+
+assert.deepEqual(E.flipCoins(2,()=>0),['Heads','Heads','Heads','Heads']);assert.deepEqual(E.flipCoins(1,()=>0.9),['Tails','Tails']);assert.equal(E.coinOutcome(['Heads','Tails'],'Tails','Tails'),'Win');assert.equal(E.coinOutcome(['Heads'],'Heads','Tails'),'Loss');assert.equal(E.coinOutcome(['Heads'],'Heads','No call'),'Uncalled');assert.throws(()=>E.coinOutcome(['Heads'],'Tails','Heads'));let perm={};assert.equal(E.changeCounter(perm,'luck',3),3);assert.equal(E.changeCounter(perm,'luck',-5),0);console.log('Coin and counter tests passed');

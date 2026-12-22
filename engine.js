@@ -19,5 +19,8 @@ function checks(board,event){
 }
 function resolutionHint(p,g){return !p.zimone||p.done?'':(g.resolutions?.[p.sourceId]||0)?'If resolved now: you may turn a permanent you control face up.':'If resolved now: manifest dread.'}
 function resolve(p,g,choice){if(p.done)return false;p.done=true;p.outcome=choice;if(p.zimone&&choice==='resolved'){g.resolutions??={};g.resolutions[p.sourceId]=(g.resolutions[p.sourceId]||0)+1}return true}
-root.Companion={events,parseDeck,candidates,profile,checks,resolutionHint,resolve};if(typeof module!=='undefined')module.exports=root.Companion;
+function flipCoins(thumbs=0,rng=Math.random){if(!Number.isInteger(thumbs)||thumbs<0||thumbs>8)throw Error('Use 0–8 Thumb effects');return Array.from({length:2**thumbs},()=>rng()<0.5?'Heads':'Tails')}
+function coinOutcome(faces,chosen,call){if(!faces.includes(chosen))throw Error('Choose a flipped face');return call==='Heads'||call==='Tails'?(chosen===call?'Win':'Loss'):'Uncalled'}
+function changeCounter(permanent,name,delta){permanent.counters??={};if(!Object.hasOwn(permanent.counters,name))Object.defineProperty(permanent.counters,name,{value:0,writable:true,enumerable:true,configurable:true});permanent.counters[name]=Math.max(0,permanent.counters[name]+delta);return permanent.counters[name]}
+root.Companion={events,parseDeck,candidates,profile,checks,resolutionHint,resolve,flipCoins,coinOutcome,changeCounter};if(typeof module!=='undefined')module.exports=root.Companion;
 })(typeof window==='undefined'?globalThis:window);
