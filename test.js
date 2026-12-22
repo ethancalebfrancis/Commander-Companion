@@ -78,3 +78,9 @@ assert.equal(B.matchLocal([localRow],[]).length,0);
 let key=B.shard('A'),filename=key+'-0123456789abcdef.json';
 B.localScan([{name:'A',count:1}],()=>{},async(url)=>({ok:true,json:async()=>url.endsWith('manifest.json')?{schema:1,count:1,shards:{[key]:{file:filename,bytes:100}},updated:'test'}:[localRow]})).then(r=>assert.equal(r.items.length,1)).catch(e=>{console.error(e);process.exitCode=1});
 console.log('Local combo matching tests passed');
+
+assert.equal(B.guideFor({names:["Demonic Consultation","Thassa's Oracle"]}).steps.length,4);
+assert.equal(B.guideFor({names:["Demonic Consultation","Thassa's Oracle","Extra"]}),null);
+assert.equal(B.setupFacts({pieces:[{name:"A",zones:["B","H"]}]} )[0].zone,'battlefield or hand');
+B.sourceGuide('1-2',async(url)=>{assert.ok(url.endsWith('/variants/1-2/'));return {ok:true,json:async()=>({id:'1-2',description:'Sample instructions',easyPrerequisites:'Sample setup'})}}).then(g=>assert.equal(g.steps,'Sample instructions')).catch(e=>{console.error(e);process.exitCode=1});
+console.log('Combo guide tests passed');
