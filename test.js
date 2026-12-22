@@ -69,3 +69,12 @@ assert.throws(()=>B.validate([{name:'A',count:3,commander:true},{name:'Forest',c
 assert.equal(B.normalize({results:{included:[{variant}]}})[0].id,'1-2');
 assert.equal(B.payload([{name:'alias',canonical_name:'Actual',count:1}]).main[0].card,'Actual');
 console.log('Import and scan validation tests passed');
+
+assert.equal(B.shard('Sol Ring'),B.shard('sol ring'));
+let localRow={id:'example',names:['A','B'],pieces:[{name:'A',quantity:1},{name:'B',quantity:1}],results:['Mana'],templates:[]};
+assert.equal(B.matchLocal([localRow,localRow],[{name:'A',count:1},{name:'B',count:1}]).length,1);
+assert.equal(B.matchLocal([localRow],[{name:'A',count:1}])[0].missing[0].name,'B');
+assert.equal(B.matchLocal([localRow],[]).length,0);
+let key=B.shard('A'),filename=key+'-0123456789abcdef.json';
+B.localScan([{name:'A',count:1}],()=>{},async(url)=>({ok:true,json:async()=>url.endsWith('manifest.json')?{schema:1,count:1,shards:{[key]:{file:filename,bytes:100}},updated:'test'}:[localRow]})).then(r=>assert.equal(r.items.length,1)).catch(e=>{console.error(e);process.exitCode=1});
+console.log('Local combo matching tests passed');
