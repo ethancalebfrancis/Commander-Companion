@@ -39,3 +39,6 @@ Automatic coin sequence is prominent, with explicit cap and stop mode, one batch
 
 ## v0.3-rc4
 Coin results are visible directly beneath the relevant buttons. Batch summaries show total flips, wins, losses, stop reason and individual kept faces; saved with game state. Inline validation explains why a sequence cannot start. Single results show the latest outcome or pending faces. Existing storage retained.
+
+## v0.4-alpha
+Deterministic contextual next-action coach uses phase, tracked hand, battlefield and pending checks. Smart tutor assistant uses named tutor filters and ranks matching role/combo candidates, excluding fully tracked copies; not a rules engine or a guarantee of library availability. Curated synergy catalog added. Refresh card data for new color and power/toughness fields. No paid AI, accounts, or external combo API yet. Existing storage unchanged.
