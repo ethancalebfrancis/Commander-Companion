@@ -45,3 +45,6 @@ Deterministic contextual next-action coach uses phase, tracked hand, battlefield
 
 ## v0.4-beta
 Visual card tiles and click-to-enlarge reference dialog in strategy roles, combo and synergy panels, tutor recommendations, opening hand practice, card reference and battlefield; small images in pending checks. Uses Scryfall small/normal URLs and lazy loading; missing artwork gets a text placeholder. Refresh old decks for normal-size art. No external combo database or AI added in this visual release.
+
+## v0.4-rc1
+Opt-in Commander Spellbook deck scan via public find-my-combos endpoint. Sends card names, quantities and commander markings only; stores included variants locally, with source links, visual card pieces, prerequisites, results, filter and live location review. First 40 matches displayed; built-in combo catalog remains available if network or API fails. Browser CORS and real endpoint response not yet independently verified. Mock tests cover payload and parsing. No AI or paid service added.

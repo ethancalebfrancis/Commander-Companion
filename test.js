@@ -54,3 +54,10 @@ assert.equal(C.candidates(tutorCards,{},'Unsupported tutor','mana',1).supported,
 assert.equal(C.synergies([{name:"Krark's Thumb"},{name:'Chance Encounter'}]).length,1);
 assert.equal(C.nextActions([], {pending:[{done:false}]},[])[0].priority,'Now');
 console.log('Intelligent coach tests passed');
+
+const B=require('./spellbook.js');
+assert.deepEqual(B.payload([{name:'Leader',count:1,commander:true},{name:'Forest',count:30}]),{commanders:[{card:'Leader',quantity:1}],main:[{card:'Forest',quantity:30}]});
+const variant={id:'1-2',uses:[{card:{name:'Sol Ring'},quantity:1,zoneLocations:['B']}],produces:[{feature:{name:'Mana'}}],description:'Example'};
+const found=B.normalize({results:{included:[variant]}});
+assert.equal(found[0].results[0],'Mana');assert.equal(B.locations(found[0],[{name:'Sol Ring'}],[])[0].tracked[0],'Battlefield');assert.throws(()=>B.normalize({error:'bad'}));assert.deepEqual(B.normalize({included:[]}),[]);
+B.scan([{name:'Forest',count:1}],async(url,opts)=>{assert.ok(url.endsWith('/find-my-combos'));assert.equal(opts.method,'POST');return {ok:true,json:async()=>({results:{included:[variant]}})}}).then(x=>{assert.equal(x.length,1);console.log('Spellbook mock scan passed')}).catch(e=>{console.error(e);process.exitCode=1});
