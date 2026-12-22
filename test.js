@@ -61,3 +61,5 @@ const variant={id:'1-2',uses:[{card:{name:'Sol Ring'},quantity:1,zoneLocations:[
 const found=B.normalize({results:{included:[variant]}});
 assert.equal(found[0].results[0],'Mana');assert.equal(B.locations(found[0],[{name:'Sol Ring'}],[])[0].tracked[0],'Battlefield');assert.throws(()=>B.normalize({error:'bad'}));assert.deepEqual(B.normalize({included:[]}),[]);
 B.scan([{name:'Forest',count:1}],async(url,opts)=>{assert.ok(url.endsWith('/find-my-combos'));assert.equal(opts.method,'POST');return {ok:true,json:async()=>({results:{included:[variant]}})}}).then(x=>{assert.equal(x.length,1);console.log('Spellbook mock scan passed')}).catch(e=>{console.error(e);process.exitCode=1});
+
+assert.deepEqual(E.unresolvedEntries([{name:'A',missing:true},{name:'B',type_line:'Land'},{name:'C',oracle_text:'Draw a card.'},{name:'D'}]).map(x=>x.index),[0,3]);console.log('Import health tests passed');

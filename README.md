@@ -48,3 +48,6 @@ Visual card tiles and click-to-enlarge reference dialog in strategy roles, combo
 
 ## v0.4-rc1
 Opt-in Commander Spellbook deck scan via public find-my-combos endpoint. Sends card names, quantities and commander markings only; stores included variants locally, with source links, visual card pieces, prerequisites, results, filter and live location review. First 40 matches displayed; built-in combo catalog remains available if network or API fails. Browser CORS and real endpoint response not yet independently verified. Mock tests cover payload and parsing. No AI or paid service added.
+
+## v0.4-rc2
+Persistent import health warning and repair panel list unresolved card entries, support exact-name correction or retry, and preserve quantities, commander flags and card indexes. Successful repairs invalidate cached Spellbook scans. A mobile-accessible Reload button saves local data, requests a service worker update where available, then reloads. Card lookup failures remain visible. Existing local storage retained.
