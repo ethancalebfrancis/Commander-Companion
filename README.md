@@ -12,3 +12,6 @@ Oracle text fetched from Scryfall; manual name matching can leave cards unresolv
 
 ## Next steps
 Add structured event metadata and tested card-specific rules; persistent event history and undo; Commander Spellbook integration; deck-specific strategies with optional server-side AI; cloud accounts only if cross-device synchronization is needed. Keep rules checks distinct from advice.
+
+## v0.2-alpha
+Adds event actor selection, supported own-land trigger duplication, Zimone per-instance resolution tracking, recent event history and in-memory single-action undo. Advance the turn counter on every player's turn. Other triggers remain manual checks. Existing deck storage key unchanged. Counter and loyalty tracking deferred.

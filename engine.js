@@ -5,5 +5,19 @@ const patterns={land:/\bland\b.*\benters\b/i,creature:/\bcreature\b.*\benters\b/
 function clauses(card){return (card.oracle_text||'').split('\n').map(x=>x.replace(/^[^—\n]+ — (?=When|At)/i,'')).filter(x=>/^(when(?:ever)?|at)\b/i.test(x.trim()))}
 function candidates(board,event){return board.flatMap(c=>clauses(c).filter(t=>patterns[event]?.test(t.split(',')[0])).map(t=>({source:c.name,text:t})))}
 function profile(cards){let text=cards.map(c=>c.oracle_text||'').join('\n');let defs=[['Landfall',/landfall|land.*enters/gi,'Develop mana and landfall payoffs before spending extra land drops.'],['Tokens',/create.*token/gi,'Establish token payoffs before producing expendable bodies.'],['Counters',/\+1\/\+1 counter|proliferate/gi,'Sequence counter multipliers before adding counters.'],['Superfriends',/loyalty|planeswalker|proliferate/gi,'Protect planeswalkers and check loyalty abilities each main phase.'],['Ninjutsu',/ninjutsu/gi,'Prioritize cheap evasive attackers; check unblocked attackers before damage.'],['Polymorph',/reveal.*until.*creature|exile.*until.*creature/gi,'Preserve expendable creatures and check remaining library targets.'],['Sacrifice',/sacrifice/gi,'Establish payoffs and sacrifice outlets before spending resources.'],['Coin flips',/flip a coin/gi,'Find flip modifiers and payoffs before repeated flips.']];return defs.map(([name,re,tip])=>({name,score:(text.match(re)||[]).length,tip})).filter(x=>x.score).sort((a,b)=>b.score-a.score)}
-root.Companion={events,parseDeck,candidates,profile};if(typeof module!=='undefined')module.exports=root.Companion;
+function checks(board,event){
+ const results=[];
+ for(const card of board)for(const t of clauses(card)){
+ const c=t.split(',')[0],own=event.controller==='you',active=event.active==='you';
+ if(!patterns[event.kind]?.test(c))continue;
+ if(/(?:land|creature|artifact|permanent) you control|you (?:cast|draw|sacrifice)/i.test(c)&&!own)continue;
+ if(/beginning of your (?:upkeep|end step|combat)/i.test(c)&&!active)continue;
+ const known=event.kind==='land'&&own&&/^Whenever a land you control enters(?: the battlefield)?$/i.test(c);
+ const copies=known?1+board.filter(x=>x.name==='Ancient Greenwarden').length:1;
+ for(let i=0;i<copies;i++)results.push({source:card.name,sourceId:card.instanceId,text:t,kind:known?'supported':'review',extra:i>0,zimone:known&&card.name==='Zimone, Mystery Unraveler'});
+ }return results;
+}
+function resolutionHint(p,g){return !p.zimone||p.done?'':(g.resolutions?.[p.sourceId]||0)?'If resolved now: you may turn a permanent you control face up.':'If resolved now: manifest dread.'}
+function resolve(p,g,choice){if(p.done)return false;p.done=true;p.outcome=choice;if(p.zimone&&choice==='resolved'){g.resolutions??={};g.resolutions[p.sourceId]=(g.resolutions[p.sourceId]||0)+1}return true}
+root.Companion={events,parseDeck,candidates,profile,checks,resolutionHint,resolve};if(typeof module!=='undefined')module.exports=root.Companion;
 })(typeof window==='undefined'?globalThis:window);
