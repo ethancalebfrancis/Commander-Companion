@@ -21,3 +21,6 @@ Adds coin station with pre-call, manual Thumb count, explicit kept face, per-tur
 
 ## v0.2-rc1
 Manual token instances, tracked zones, floating mana pool, commander tax, dice station, activated ability candidates and named Thumb detection. Tokens disappear on leaving the tracked battlefield; log events separately. Zone lists are not full deck inventory and do not enforce copy counts. Mana resets on phase changes; step boundaries and retention effects need manual correction. Dice use rejection sampling with Web Crypto. Existing storage retained. Full stack and automated replacement effects still deferred.
+
+## v0.3-alpha
+Adds separate deterministic strategy module: card role classification, commander-weighted archetype estimates, early/mid/late priorities, a small curated seven-line combo catalog, role-based tutor candidates and independent opening-seven sampling. Refresh card data to populate missing type/mana metadata in older decks without changing card indexes or game state. This is not AI, complete combo detection, legal tutor filtering, matchup simulation or a London mulligan simulator. Roles overlap and heuristic false positives/negatives are possible. Existing browser storage retained.

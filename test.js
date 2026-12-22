@@ -13,3 +13,18 @@ console.log('Structured checks passed');
 assert.deepEqual(E.flipCoins(2,()=>0),['Heads','Heads','Heads','Heads']);assert.deepEqual(E.flipCoins(1,()=>0.9),['Tails','Tails']);assert.equal(E.coinOutcome(['Heads','Tails'],'Tails','Tails'),'Win');assert.equal(E.coinOutcome(['Heads'],'Heads','Tails'),'Loss');assert.equal(E.coinOutcome(['Heads'],'Heads','No call'),'Uncalled');assert.throws(()=>E.coinOutcome(['Heads'],'Tails','Heads'));let perm={};assert.equal(E.changeCounter(perm,'luck',3),3);assert.equal(E.changeCounter(perm,'luck',-5),0);console.log('Coin and counter tests passed');
 
 let state={};assert.equal(E.manaChange(state,'G',3),3);assert.equal(E.manaChange(state,'G',-4),0);assert.throws(()=>E.manaChange(state,'X',1));assert.equal(E.moveZone(state,0,'untracked','hand'),true);assert.equal(E.moveZone(state,0,'hand','graveyard'),true);assert.equal(E.moveZone(state,0,'hand','exile'),false);assert.equal(E.rollDie(20,()=>0),1);assert.equal(E.rollDie(20,()=>.9999),20);assert.equal(E.activated({oracle_text:'{T}: Add {G}.\nWhenever a land enters, draw.'}).length,1);assert.equal(E.boardCard({id:'t',token:{name:'Squirrel'}},{cards:[]}).name,'Squirrel');console.log('Battlefield tools tests passed');
+
+const S=require('./strategy.js');
+const forest={name:'Forest',count:30,type_line:'Basic Land — Forest',oracle_text:'{T}: Add {G}.'};
+assert.deepEqual(S.roles(forest),['Land']);
+const ramp={name:'Ramp',count:4,cmc:1,type_line:'Creature',oracle_text:'{T}: Add {G}.'};
+assert.ok(S.roles(ramp).includes('Ramp'));
+const oracle={name:"Thassa's Oracle",count:1},consult={name:'Demonic Consultation',count:1};
+assert.equal(S.comboMatches([oracle,consult]).length,1);
+assert.equal(S.comboMatches([oracle]).length,0);
+const commander={name:'Leader',count:1,commander:true};
+assert.equal(S.sampleHand([forest,commander],()=>0.5).length,7);
+assert.ok(S.sampleHand([forest,commander],()=>0.5).every(c=>!c.commander));
+assert.equal(S.handReview([forest,forest,forest,ramp,ramp,ramp,ramp]).verdict,'Keep candidate — verify colors and curve');
+assert.equal(S.analyze([forest,ramp]).counts.Land,30);
+console.log('Deck intelligence tests passed');
