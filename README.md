@@ -36,3 +36,6 @@ Adds capped fixed-count and until-loss coin sequences, automatic named coin-win 
 
 ## v0.3-rc3
 Automatic coin sequence is prominent, with explicit cap and stop mode, one batch suitability checkbox, default automatic called-face selection for single flips (toggle off for manual choice), saved per-game coin preferences, animated CSS coin with reduced-motion support, recent outcome chips. No-call effects remain manual. Batch sequence is still capped at 1000, assumes unchanged state and adds manual payoff checks. No external API added.
+
+## v0.3-rc4
+Coin results are visible directly beneath the relevant buttons. Batch summaries show total flips, wins, losses, stop reason and individual kept faces; saved with game state. Inline validation explains why a sequence cannot start. Single results show the latest outcome or pending faces. Existing storage retained.
