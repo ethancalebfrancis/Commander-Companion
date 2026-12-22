@@ -60,3 +60,6 @@ Local combo index generated weekly from Commander Spellbook's public bulk export
 
 ## v0.4-rc5
 Original concise guides for ten exact named-card combinations, starting-zone checklists for all indexed variants, and optional on-demand retrieval of published execution instructions from the public Spellbook variant API (cached when supported). Direct API connectivity remains unverified; if unavailable, original guides and source links remain. No invented execution steps for unknown combos. Existing generated index unchanged.
+
+## v0.4-rc6
+Interactive battlefield action dialog, per-deck starting life/commander damage/mana tracking preferences, optional received commander combat damage tally, pending-check review ordering and next-check confirmation. Activation logging and zone changes remain manual; not a rules-enforced stack or full game simulator. Existing games and generated combo index preserved.
