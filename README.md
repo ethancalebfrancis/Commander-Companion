@@ -42,3 +42,6 @@ Coin results are visible directly beneath the relevant buttons. Batch summaries 
 
 ## v0.4-alpha
 Deterministic contextual next-action coach uses phase, tracked hand, battlefield and pending checks. Smart tutor assistant uses named tutor filters and ranks matching role/combo candidates, excluding fully tracked copies; not a rules engine or a guarantee of library availability. Curated synergy catalog added. Refresh card data for new color and power/toughness fields. No paid AI, accounts, or external combo API yet. Existing storage unchanged.
+
+## v0.4-beta
+Visual card tiles and click-to-enlarge reference dialog in strategy roles, combo and synergy panels, tutor recommendations, opening hand practice, card reference and battlefield; small images in pending checks. Uses Scryfall small/normal URLs and lazy loading; missing artwork gets a text placeholder. Refresh old decks for normal-size art. No external combo database or AI added in this visual release.
