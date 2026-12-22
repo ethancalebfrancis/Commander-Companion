@@ -30,3 +30,6 @@ Live coach connects manual battlefield, phase, active player and pending checks 
 
 ## v0.3-rc1
 Pending checks can be unchecked to reopen; resolved/skipped are separate actions. Current-turn Zimone resolution bookkeeping is reversed when reopening a newly recorded resolution. Older saved completed checks lacking resolution-turn metadata can reopen but cannot safely reverse historical counts; use Undo or a manual turn correction if needed. Mobile-first navigation separates Play into Actions, Board, Coach and History and moves optional coin/dice/mana/tax tools to Tools. Existing storage retained. No new external APIs in this release.
+
+## v0.3-rc2
+Adds capped fixed-count and until-loss coin sequences, automatic named coin-win payoff check creation for your flips, Scryfall thumbnail metadata, coin shortcut for identified coin decks and Markdown strategy guide export. Batch results assume unchanged battlefield and modifiers, best winning-face selection and no intervening choices; use individual flips otherwise. Payoff checks do not automatically change counters, cards or P/T. Existing decks need metadata refresh for artwork. External combo API and full stack simulation remain deferred.

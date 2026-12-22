@@ -39,3 +39,5 @@ assert.ok(!S.liveAdvice([], [{name:'Seedborn Muse'}],{phase:'Untap',player:'You'
 console.log('Live coaching and mulligan tests passed');
 
 let reopened={zimone:true,sourceId:'z'},rg={turn:3,resolutions:{}};E.resolve(reopened,rg,'resolved');assert.equal(rg.resolutions.z,1);assert.equal(E.reopen(reopened,rg),true);assert.equal(rg.resolutions.z,0);assert.equal(reopened.done,false);assert.equal(E.reopen(reopened,rg),false);E.resolve(reopened,rg,'skipped');E.reopen(reopened,rg);assert.equal(rg.resolutions.z,0);E.resolve(reopened,rg,'resolved');rg.turn=4;rg.resolutions={z:2};E.reopen(reopened,rg);assert.equal(rg.resolutions.z,2);console.log('Pending check reopen tests passed');
+
+assert.equal(E.coinSeries(0,'Heads',10,true,()=>0.9).length,1);assert.equal(E.coinSeries(1,'Heads',4,true,()=>0).length,4);assert.equal(E.coinSeries(0,'Tails',5,false,()=>0).filter(r=>r.outcome==='Loss').length,5);assert.equal(E.coinChecks([{name:'Chance Encounter'},{name:'Okaun, Eye of Chaos'}],'opponent').length,1);assert.equal(E.coinChecks([{name:'Chance Encounter'},{name:'Zndrsplt, Eye of Wisdom'}]).length,2);console.log('Coin sequence tests passed');
