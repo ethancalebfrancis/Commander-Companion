@@ -84,3 +84,5 @@ assert.equal(B.guideFor({names:["Demonic Consultation","Thassa's Oracle","Extra"
 assert.equal(B.setupFacts({pieces:[{name:"A",zones:["B","H"]}]} )[0].zone,'battlefield or hand');
 B.sourceGuide('1-2',async(url)=>{assert.ok(url.endsWith('/variants/1-2/'));return {ok:true,json:async()=>({id:'1-2',description:'Sample instructions',easyPrerequisites:'Sample setup'})}}).then(g=>assert.equal(g.steps,'Sample instructions')).catch(e=>{console.error(e);process.exitCode=1});
 console.log('Combo guide tests passed');
+
+assert.deepEqual(E.ruleSettings({startingLife:30,commanderDamage:false}),{startingLife:30,commanderDamage:false,clearMana:true});let pq=[{id:'a'},{id:'old',done:true},{id:'b'}];assert.equal(E.reorderPending(pq,'b',-1),true);assert.deepEqual(pq.map(p=>p.id),['b','old','a']);let dg={};assert.equal(E.trackCommanderDamage(dg,'A',20),20);assert.equal(E.trackCommanderDamage(dg,'a',1),21);assert.equal(E.trackCommanderDamage(dg,'B',2),2);console.log('Gameplay preference and queue tests passed');
