@@ -1,0 +1,14 @@
+# Commander Companion v0.1
+Mobile-first, static, local-first prototype. No account or API key. Deck imports use Scryfall card collection API; each device stores its own deck library and sessions in localStorage. Export JSON to back up or transfer decks. No cloud sync.
+
+## Run
+`python -m http.server 8000` from this directory, then open http://localhost:8000. For phone access and PWA support use HTTPS hosting. Sample works without card API.
+
+## Share with friends
+Create a new GitHub repository, upload these files at its root, and under Settings > Pages choose Deploy from a branch, main / root. Share the resulting HTTPS URL. Alternatively upload to a static web host. Friends import their own lists; there is no shared private game state. Do not commit personal deck exports unless intended. GitHub Pages is public for typical free public repositories.
+
+## Scope and limitations
+Oracle text fetched from Scryfall; manual name matching can leave cards unresolved. Deck parsing recognizes common ManaBox exports but does not validate Commander legality or sideboard sections. Strategy is keyword-based, not AI. Event detection is a heuristic checklist, not rules enforcement: it does not reliably determine targets, ownership, controller, active player, replacement effects, missed or simultaneous triggers, or the actual stack. Adding a permanent does not automatically log its entry. Tap and phase tracking are manual. Ancient Greenwarden has a narrow land-event heuristic; verify every suggested trigger. No combo solver, tutors, multiplayer sync, user accounts or full card images yet. Offline shell after successful HTTPS load; imports need internet. Local data may disappear if browser storage is cleared. No live API or browser UI test performed in the build environment. Engine tests: `node test.js`.
+
+## Next steps
+Add structured event metadata and tested card-specific rules; persistent event history and undo; Commander Spellbook integration; deck-specific strategies with optional server-side AI; cloud accounts only if cross-device synchronization is needed. Keep rules checks distinct from advice.
