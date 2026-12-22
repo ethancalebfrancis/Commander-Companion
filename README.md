@@ -51,3 +51,6 @@ Opt-in Commander Spellbook deck scan via public find-my-combos endpoint. Sends c
 
 ## v0.4-rc2
 Persistent import health warning and repair panel list unresolved card entries, support exact-name correction or retry, and preserve quantities, commander flags and card indexes. Successful repairs invalidate cached Spellbook scans. A mobile-accessible Reload button saves local data, requests a service worker update where available, then reloads. Card lookup failures remain visible. Existing local storage retained.
+
+## v0.4-rc3
+Adds debounced Scryfall autocomplete and fuzzy fallback for unresolved repairs, explicit commander editing for old imports, correct blank-line termination of ManaBox commander sections and sideboard exclusion. Spellbook validates commander count and unresolved entries, uses canonical Scryfall names when available, reports HTTP body or network/timeout details, accepts wrapped variants, and provides copy-to-external-finder fallback. Live endpoint/CORS not verified; mock regression tests added.

@@ -63,3 +63,9 @@ assert.equal(found[0].results[0],'Mana');assert.equal(B.locations(found[0],[{nam
 B.scan([{name:'Forest',count:1}],async(url,opts)=>{assert.ok(url.endsWith('/find-my-combos'));assert.equal(opts.method,'POST');return {ok:true,json:async()=>({results:{included:[variant]}})}}).then(x=>{assert.equal(x.length,1);console.log('Spellbook mock scan passed')}).catch(e=>{console.error(e);process.exitCode=1});
 
 assert.deepEqual(E.unresolvedEntries([{name:'A',missing:true},{name:'B',type_line:'Land'},{name:'C',oracle_text:'Draw a card.'},{name:'D'}]).map(x=>x.index),[0,3]);console.log('Import health tests passed');
+
+assert.deepEqual(E.parseDeck('// COMMANDER\n1 A\n1 B\n\n1 Forest\n// SIDEBOARD\n1 Island').map(c=>[c.name,c.commander]),[['A',true],['B',true],['Forest',false]]);
+assert.throws(()=>B.validate([{name:'A',count:3,commander:true},{name:'Forest',count:1}]),/Too many/);
+assert.equal(B.normalize({results:{included:[{variant}]}})[0].id,'1-2');
+assert.equal(B.payload([{name:'alias',canonical_name:'Actual',count:1}]).main[0].card,'Actual');
+console.log('Import and scan validation tests passed');
