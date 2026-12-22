@@ -22,5 +22,10 @@ function resolve(p,g,choice){if(p.done)return false;p.done=true;p.outcome=choice
 function flipCoins(thumbs=0,rng=Math.random){if(!Number.isInteger(thumbs)||thumbs<0||thumbs>8)throw Error('Use 0–8 Thumb effects');return Array.from({length:2**thumbs},()=>rng()<0.5?'Heads':'Tails')}
 function coinOutcome(faces,chosen,call){if(!faces.includes(chosen))throw Error('Choose a flipped face');return call==='Heads'||call==='Tails'?(chosen===call?'Win':'Loss'):'Uncalled'}
 function changeCounter(permanent,name,delta){permanent.counters??={};if(!Object.hasOwn(permanent.counters,name))Object.defineProperty(permanent.counters,name,{value:0,writable:true,enumerable:true,configurable:true});permanent.counters[name]=Math.max(0,permanent.counters[name]+delta);return permanent.counters[name]}
-root.Companion={events,parseDeck,candidates,profile,checks,resolutionHint,resolve,flipCoins,coinOutcome,changeCounter};if(typeof module!=='undefined')module.exports=root.Companion;
+function moveZone(g,cardIndex,from,to){const zones=['hand','graveyard','exile','command','untracked'];if(!zones.includes(from)||!zones.includes(to)||from===to)throw Error('Invalid zone move');g.zones??=[];if(from!=='untracked'){let i=g.zones.findIndex(x=>x.index===cardIndex&&x.zone===from);if(i<0)return false;g.zones.splice(i,1)}if(to!=='untracked')g.zones.push({index:cardIndex,zone:to});return true}
+function manaChange(g,color,delta){if(!['W','U','B','R','G','C'].includes(color)||!Number.isSafeInteger(delta))throw Error('Invalid mana adjustment');g.mana??={};g.mana[color]=Math.max(0,(g.mana[color]||0)+delta);return g.mana[color]}
+function activated(card){return (card.oracle_text||'').split('\n').filter(t=>/^[^:]+:\s*\S/.test(t)&&!/^when|^at the/i.test(t))}
+function rollDie(sides,rng=Math.random){if(![4,6,8,10,12,20,100].includes(sides))throw Error('Unsupported die');return 1+Math.floor(rng()*sides)}
+function boardCard(b,d){return b.token?{name:b.token.name,type_line:b.token.type,oracle_text:b.token.text||'',instanceId:b.id}: {...d.cards[b.index],instanceId:b.id}}
+root.Companion={events,parseDeck,candidates,profile,checks,resolutionHint,resolve,flipCoins,coinOutcome,changeCounter,moveZone,manaChange,activated,rollDie,boardCard};if(typeof module!=='undefined')module.exports=root.Companion;
 })(typeof window==='undefined'?globalThis:window);

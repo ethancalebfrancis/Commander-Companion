@@ -18,3 +18,6 @@ Adds event actor selection, supported own-land trigger duplication, Zimone per-i
 
 ## v0.2-beta
 Adds coin station with pre-call, manual Thumb count, explicit kept face, per-turn/game win counts and saved history; random bits from Web Crypto. Payoff reminders for Okaun, Zndrsplt and Chance Encounter are manual. Custom counters and manual land-play count added. Use ordinary Land entered for ramp/fetch effects; use land-play button only for your own land play. No automatic token/zone or mana tracking yet. Existing deck storage retained.
+
+## v0.2-rc1
+Manual token instances, tracked zones, floating mana pool, commander tax, dice station, activated ability candidates and named Thumb detection. Tokens disappear on leaving the tracked battlefield; log events separately. Zone lists are not full deck inventory and do not enforce copy counts. Mana resets on phase changes; step boundaries and retention effects need manual correction. Dice use rejection sampling with Web Crypto. Existing storage retained. Full stack and automated replacement effects still deferred.
