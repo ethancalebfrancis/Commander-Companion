@@ -24,3 +24,6 @@ Manual token instances, tracked zones, floating mana pool, commander tax, dice s
 
 ## v0.3-alpha
 Adds separate deterministic strategy module: card role classification, commander-weighted archetype estimates, early/mid/late priorities, a small curated seven-line combo catalog, role-based tutor candidates and independent opening-seven sampling. Refresh card data to populate missing type/mana metadata in older decks without changing card indexes or game state. This is not AI, complete combo detection, legal tutor filtering, matchup simulation or a London mulligan simulator. Roles overlap and heuristic false positives/negatives are possible. Existing browser storage retained.
+
+## v0.3-beta
+Live coach connects manual battlefield, phase, active player and pending checks to card/theme-specific reminders. Starter combo piece locations show only tracked zones, not guaranteed readiness. Mana curve excludes commanders and flags missing values. Multiplayer London mulligan practice uses one free mulligan and explicit bottom choices, separate from live game. Sticky navigation shortcuts reduce scrolling. External Commander Spellbook integration and automated coin sequences deferred; no API key needed. Existing storage retained.

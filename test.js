@@ -28,3 +28,12 @@ assert.ok(S.sampleHand([forest,commander],()=>0.5).every(c=>!c.commander));
 assert.equal(S.handReview([forest,forest,forest,ramp,ramp,ramp,ramp]).verdict,'Keep candidate — verify colors and curve');
 assert.equal(S.analyze([forest,ramp]).counts.Land,30);
 console.log('Deck intelligence tests passed');
+
+assert.deepEqual(S.bottomHand([1,2,3],[1],1),[1,3]);
+assert.throws(()=>S.bottomHand([1,2,3],[1,1],2));
+assert.equal(S.manaCurve([forest,ramp,commander]).lands,30);
+assert.equal(S.manaCurve([forest,ramp,commander]).buckets[1],4);
+assert.equal(S.liveCombos([oracle,consult],[oracle],[{name:consult.name,zone:'hand'}])[0].pieces[1].locations[0],'hand');
+assert.ok(S.liveAdvice([], [{name:'Seedborn Muse'}],{phase:'Untap',player:'Opponent'}).some(t=>t.title==='Seedborn Muse'));
+assert.ok(!S.liveAdvice([], [{name:'Seedborn Muse'}],{phase:'Untap',player:'You'}).some(t=>t.title==='Seedborn Muse'));
+console.log('Live coaching and mulligan tests passed');
