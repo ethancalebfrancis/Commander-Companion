@@ -27,3 +27,6 @@ Adds separate deterministic strategy module: card role classification, commander
 
 ## v0.3-beta
 Live coach connects manual battlefield, phase, active player and pending checks to card/theme-specific reminders. Starter combo piece locations show only tracked zones, not guaranteed readiness. Mana curve excludes commanders and flags missing values. Multiplayer London mulligan practice uses one free mulligan and explicit bottom choices, separate from live game. Sticky navigation shortcuts reduce scrolling. External Commander Spellbook integration and automated coin sequences deferred; no API key needed. Existing storage retained.
+
+## v0.3-rc1
+Pending checks can be unchecked to reopen; resolved/skipped are separate actions. Current-turn Zimone resolution bookkeeping is reversed when reopening a newly recorded resolution. Older saved completed checks lacking resolution-turn metadata can reopen but cannot safely reverse historical counts; use Undo or a manual turn correction if needed. Mobile-first navigation separates Play into Actions, Board, Coach and History and moves optional coin/dice/mana/tax tools to Tools. Existing storage retained. No new external APIs in this release.

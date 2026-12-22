@@ -37,3 +37,5 @@ assert.equal(S.liveCombos([oracle,consult],[oracle],[{name:consult.name,zone:'ha
 assert.ok(S.liveAdvice([], [{name:'Seedborn Muse'}],{phase:'Untap',player:'Opponent'}).some(t=>t.title==='Seedborn Muse'));
 assert.ok(!S.liveAdvice([], [{name:'Seedborn Muse'}],{phase:'Untap',player:'You'}).some(t=>t.title==='Seedborn Muse'));
 console.log('Live coaching and mulligan tests passed');
+
+let reopened={zimone:true,sourceId:'z'},rg={turn:3,resolutions:{}};E.resolve(reopened,rg,'resolved');assert.equal(rg.resolutions.z,1);assert.equal(E.reopen(reopened,rg),true);assert.equal(rg.resolutions.z,0);assert.equal(reopened.done,false);assert.equal(E.reopen(reopened,rg),false);E.resolve(reopened,rg,'skipped');E.reopen(reopened,rg);assert.equal(rg.resolutions.z,0);E.resolve(reopened,rg,'resolved');rg.turn=4;rg.resolutions={z:2};E.reopen(reopened,rg);assert.equal(rg.resolutions.z,2);console.log('Pending check reopen tests passed');
