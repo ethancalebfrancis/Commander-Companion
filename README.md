@@ -66,3 +66,6 @@ Interactive battlefield action dialog, per-deck starting life/commander damage/m
 
 ## v0.4-rc7
 Persistent guided execution for complete indexed combinations with original quick guides. Manual setup confirmation, forward/backward steps, repeat and close actions; progress lives in the selected game and resets with a new game. Floating mana review compares tracked hand cards' simple printed costs to the manually recorded pool; no automatic tapping, payment or legality checks. Existing combo index and all prior features preserved.
+
+## v0.4-rc8
+Experimental camera/photo board import with native TextDetector where available, manual or pasted-title fallback, exact deck-title matching and explicit additive review (quantities and tapped state). Photo data is not uploaded. No automatic recognition of hidden cards, tokens, counters or board geometry. Adds commander-specific state reminders for Yuriko, Zimone, Okaun/Zndrsplt and Sisay. Native OCR availability varies; iOS Safari may need Live Text copy/paste. No paid service.
