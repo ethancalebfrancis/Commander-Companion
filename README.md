@@ -63,3 +63,6 @@ Original concise guides for ten exact named-card combinations, starting-zone che
 
 ## v0.4-rc6
 Interactive battlefield action dialog, per-deck starting life/commander damage/mana tracking preferences, optional received commander combat damage tally, pending-check review ordering and next-check confirmation. Activation logging and zone changes remain manual; not a rules-enforced stack or full game simulator. Existing games and generated combo index preserved.
+
+## v0.4-rc7
+Persistent guided execution for complete indexed combinations with original quick guides. Manual setup confirmation, forward/backward steps, repeat and close actions; progress lives in the selected game and resets with a new game. Floating mana review compares tracked hand cards' simple printed costs to the manually recorded pool; no automatic tapping, payment or legality checks. Existing combo index and all prior features preserved.
